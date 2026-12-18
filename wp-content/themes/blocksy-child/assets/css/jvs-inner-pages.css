@@ -1,0 +1,979 @@
+/*
+ * JVS — Scoped Stylesheet for /giai-phap/ and /du-an/
+ * Pure CSS (Grid, Flexbox, Media Queries). Scoped under .jvs-inner-page.
+ */
+
+.jvs-inner-page {
+	--jvs-ip-red: var(--jvs-red, #D71920);
+	--jvs-ip-red-hover: var(--jvs-red-hover, #B01218);
+	--jvs-ip-red-tint: #FFF1F2;
+	--jvs-ip-ink: #111827;
+	--jvs-ip-muted: #4B5563;
+	--jvs-ip-white: #FFFFFF;
+	--jvs-ip-cream: #FAF7F2;
+	--jvs-ip-low: #F8F9FB;
+	--jvs-ip-gray: #F3F4F6;
+	--jvs-ip-border: #E5E7EB;
+	--jvs-ip-border-strong: #D1D5DB;
+	--jvs-ip-success: #15803D;
+	--jvs-ip-success-tint: #DCFCE7;
+	--jvs-ip-radius-md: 8px;
+	--jvs-ip-radius-lg: 12px;
+	--jvs-ip-font-display: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+	--jvs-ip-font-body: var(--jvs-font, 'Plus Jakarta Sans', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+
+	font-family: var(--jvs-ip-font-body);
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--jvs-ip-ink);
+	background-color: var(--jvs-ip-white);
+}
+
+.jvs-inner-page *,
+.jvs-inner-page *::before,
+.jvs-inner-page *::after {
+	box-sizing: border-box;
+}
+
+.jvs-inner-page img {
+	max-width: 100%;
+	display: block;
+}
+
+.jvs-inner-page a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.jvs-inner-page h1,
+.jvs-inner-page h2,
+.jvs-inner-page h3,
+.jvs-inner-page p,
+.jvs-inner-page ul {
+	margin: 0;
+	padding: 0;
+}
+
+.jvs-inner-page ul {
+	list-style: none;
+}
+
+/* Sections */
+.jvs-inner-page .jvs-section {
+	padding-top: 48px;
+	padding-bottom: 48px;
+}
+
+.jvs-inner-page .jvs-bg-white {
+	background-color: var(--jvs-ip-white);
+}
+
+.jvs-inner-page .jvs-bg-low {
+	background-color: var(--jvs-ip-low);
+	border-top: 1px solid var(--jvs-ip-border);
+	border-bottom: 1px solid var(--jvs-ip-border);
+}
+
+/* Typography */
+.jvs-inner-page .jvs-h1 {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-h2 {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 26px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-h3 {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-lead {
+	margin-top: 6px;
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-muted {
+	font-size: 14px;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-small {
+	font-size: 13px;
+	color: var(--jvs-ip-muted);
+}
+
+/* Page Head & Breadcrumb */
+.jvs-inner-page .jvs-page-head {
+	background-color: var(--jvs-ip-low);
+	border-bottom: 1px solid var(--jvs-ip-border);
+	padding: 24px 0;
+}
+
+.jvs-inner-page .jvs-breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: var(--jvs-ip-muted);
+	margin-bottom: 10px;
+}
+
+.jvs-inner-page .jvs-breadcrumb a {
+	color: var(--jvs-ip-muted);
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+.jvs-inner-page .jvs-breadcrumb a:hover {
+	color: var(--jvs-ip-red);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (max-width: 768px) {
+	.jvs-inner-page .jvs-page-head {
+		padding: 18px 0;
+	}
+
+	.jvs-inner-page .jvs-h1 {
+		font-size: 26px;
+	}
+}
+
+.jvs-inner-page .jvs-breadcrumb-current {
+	color: var(--jvs-ip-ink);
+	font-weight: 600;
+}
+
+/* Buttons & Links */
+.jvs-inner-page .jvs-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 20px;
+	border-radius: var(--jvs-ip-radius-md);
+	font-family: var(--jvs-ip-font-display);
+	font-size: 14px;
+	font-weight: 600;
+	cursor: pointer;
+	border: 1px solid transparent;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.jvs-inner-page .jvs-btn:active {
+	transform: scale(0.98);
+}
+
+.jvs-inner-page .jvs-btn-primary {
+	background-color: var(--jvs-ip-red);
+	color: var(--jvs-ip-white);
+}
+
+.jvs-inner-page .jvs-btn-primary:hover {
+	background-color: var(--jvs-ip-red-hover);
+	color: var(--jvs-ip-white);
+}
+
+.jvs-inner-page .jvs-btn-secondary {
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-ink);
+	border-color: var(--jvs-ip-border-strong);
+}
+
+.jvs-inner-page .jvs-btn-secondary:hover {
+	border-color: var(--jvs-ip-red);
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-white {
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-white:hover {
+	background-color: var(--jvs-ip-cream);
+	color: var(--jvs-ip-red-hover);
+}
+
+.jvs-inner-page .jvs-btn-filter {
+	min-height: 36px;
+	padding: 6px 14px;
+}
+
+.jvs-inner-page .jvs-btn-outline-red {
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-red);
+	border-color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-outline-red:hover {
+	background-color: var(--jvs-ip-red);
+	color: var(--jvs-ip-white);
+	border-color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-btn-card {
+	min-height: 38px;
+	padding: 8px 16px;
+	font-size: 13px;
+	align-self: flex-start;
+}
+
+.jvs-inner-page .jvs-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--jvs-ip-red);
+	align-self: flex-start;
+}
+
+.jvs-inner-page .jvs-link:hover {
+	color: var(--jvs-ip-red-hover);
+	text-decoration: underline;
+}
+
+/* Badges */
+.jvs-inner-page .jvs-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 9999px;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.jvs-inner-page .jvs-badge-success {
+	background-color: var(--jvs-ip-success-tint);
+	color: var(--jvs-ip-success);
+}
+
+.jvs-inner-page .jvs-badge-neutral {
+	background-color: var(--jvs-ip-gray);
+	color: var(--jvs-ip-muted);
+}
+
+/* Grids & Bento */
+.jvs-inner-page .jvs-bento-2-2 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	align-items: stretch;
+}
+
+.jvs-inner-page .jvs-bento-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.jvs-inner-page .jvs-bento-stack > * {
+	flex: 1;
+}
+
+.jvs-inner-page .jvs-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 24px;
+}
+
+/* Cards */
+.jvs-inner-page .jvs-card {
+	background-color: var(--jvs-ip-white);
+	border: 1px solid var(--jvs-ip-border);
+	border-radius: var(--jvs-ip-radius-lg);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.jvs-inner-page a.jvs-card:hover,
+.jvs-inner-page .jvs-card--interactive:hover {
+	transform: translateY(-2px);
+	border-color: var(--jvs-ip-border-strong);
+	box-shadow: 0 6px 18px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-inner-page .jvs-card-cream {
+	background-color: var(--jvs-ip-cream);
+}
+
+.jvs-inner-page .jvs-card-low {
+	background-color: var(--jvs-ip-low);
+}
+
+.jvs-inner-page .jvs-card-pad {
+	padding: 20px;
+}
+
+.jvs-inner-page .jvs-card-pad-lg {
+	padding: 28px;
+}
+
+.jvs-inner-page .jvs-card-body-flex {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 14px;
+}
+
+.jvs-inner-page .jvs-card-split {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0;
+	align-items: stretch;
+}
+
+.jvs-inner-page .jvs-card-horiz {
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	align-items: stretch;
+}
+
+/* Media Frames */
+.jvs-inner-page .jvs-aspect-video {
+	aspect-ratio: 16 / 9;
+	overflow: hidden;
+	background-color: var(--jvs-ip-low);
+}
+
+.jvs-inner-page .jvs-aspect-4-3 {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background-color: var(--jvs-ip-low);
+}
+
+.jvs-inner-page .jvs-horiz-media {
+	overflow: hidden;
+	background-color: var(--jvs-ip-low);
+	min-height: 150px;
+}
+
+.jvs-inner-page .jvs-img-cover {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.28s ease;
+}
+
+.jvs-inner-page a.jvs-card:hover .jvs-img-cover,
+.jvs-inner-page .jvs-card--interactive:hover .jvs-img-cover {
+	transform: scale(1.025);
+}
+
+/* Section Headers & Toolbars */
+.jvs-inner-page .jvs-section-row {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.jvs-inner-page .jvs-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding-bottom: 16px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid var(--jvs-ip-border);
+}
+
+.jvs-inner-page .jvs-filter-pills {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* Solutions Editorial 2x2 Layout (/giai-phap/) */
+.jvs-inner-page .jvs-sol-ed-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 44px 56px;
+}
+
+.jvs-inner-page .jvs-sol-ed-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 24px;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside {
+	width: 64px;
+	height: 64px;
+	flex-shrink: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	border-radius: 9999px;
+	border: 2px solid var(--jvs-ip-red);
+	background-color: var(--jvs-ip-white);
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__label {
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+	line-height: 1.1;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__line {
+	width: 28px;
+	height: 1px;
+	background-color: var(--jvs-ip-border);
+	margin: 4px 0;
+}
+
+.jvs-inner-page .jvs-sol-ed-aside__num {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--jvs-ip-red);
+	line-height: 1.1;
+}
+
+.jvs-inner-page .jvs-sol-ed-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.jvs-inner-page .jvs-sol-ed-cat {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-ed-title {
+	margin-top: 4px;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-ed-title a:hover {
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-ed-desc {
+	margin-top: 10px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-sol-ed-footer {
+	margin-top: 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px;
+}
+
+.jvs-inner-page .jvs-sol-ed-quote {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+}
+
+.jvs-inner-page .jvs-sol-ed-quote:hover {
+	color: var(--jvs-ip-ink);
+	text-decoration: underline;
+}
+
+/* 4-Step Implementation Process */
+.jvs-inner-page .jvs-process-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+}
+
+.jvs-inner-page .jvs-process-step {
+	gap: 8px;
+}
+
+.jvs-inner-page .jvs-process-step__num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
+	background-color: var(--jvs-ip-red-tint);
+	color: var(--jvs-ip-red);
+	font-family: var(--jvs-ip-font-display);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+/* Featured Project Details */
+.jvs-inner-page .jvs-featured-badges {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.jvs-inner-page .jvs-featured-specs {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+/* Project Detail Page (?du-an=<slug>) */
+.jvs-inner-page .jvs-project-detail-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 28px;
+	align-items: stretch;
+}
+
+.jvs-inner-page .jvs-project-detail-media {
+	aspect-ratio: 4 / 3;
+	border-radius: var(--jvs-ip-radius-lg);
+	overflow: hidden;
+	border: 1px solid var(--jvs-ip-border);
+	background-color: var(--jvs-ip-low);
+}
+
+.jvs-inner-page .jvs-project-detail-info {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.jvs-inner-page .jvs-project-meta-list {
+	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-project-meta-row {
+	display: grid;
+	grid-template-columns: 140px minmax(0, 1fr);
+	gap: 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--jvs-ip-border);
+}
+
+.jvs-inner-page .jvs-project-meta-row:last-child {
+	border-bottom: 0;
+	padding-bottom: 0;
+}
+
+.jvs-inner-page .jvs-project-meta-row dt {
+	font-weight: 600;
+	color: var(--jvs-ip-muted);
+	font-size: 13px;
+}
+
+.jvs-inner-page .jvs-project-meta-row dd {
+	margin: 0;
+	color: var(--jvs-ip-ink);
+	font-size: 14px;
+}
+
+.jvs-inner-page .jvs-project-detail-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-project-highlights {
+	margin-top: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.jvs-inner-page .jvs-project-highlights li {
+	position: relative;
+	padding-left: 18px;
+	color: var(--jvs-ip-ink);
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.jvs-inner-page .jvs-project-highlights li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 8px;
+	width: 7px;
+	height: 7px;
+	border-radius: 9999px;
+	background-color: var(--jvs-ip-red);
+}
+
+/* Inline Cream CTA (Solutions bottom) */
+.jvs-inner-page .jvs-cta-inline {
+	margin-top: 32px;
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+/* 2-Column Split Consultation CTA (/giai-phap/) */
+.jvs-inner-page .jvs-sol-consult-section {
+	background-color: #F8FAFC;
+	border-top: 1px solid var(--jvs-ip-border);
+	padding: 56px 0;
+}
+
+.jvs-inner-page .jvs-sol-consult-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+	gap: 40px;
+	align-items: center;
+}
+
+.jvs-inner-page .jvs-sol-consult-eyebrow {
+	display: inline-block;
+	font-family: var(--jvs-ip-font-display);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--jvs-ip-red);
+	margin-bottom: 10px;
+}
+
+.jvs-inner-page .jvs-sol-consult-title {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 28px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: -0.015em;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-desc {
+	margin-top: 12px;
+	font-size: 15px;
+	line-height: 1.65;
+	color: var(--jvs-ip-muted);
+	max-width: 56ch;
+}
+
+.jvs-inner-page .jvs-sol-consult-list {
+	margin-top: 22px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.jvs-inner-page .jvs-sol-consult-list li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-list svg {
+	flex-shrink: 0;
+}
+
+.jvs-inner-page .jvs-sol-consult-card {
+	background-color: var(--jvs-ip-white);
+	padding: 32px;
+	border-radius: 16px;
+	border: 1px solid var(--jvs-ip-border);
+	box-shadow: 0 1px 3px rgba(17, 24, 39, 0.06);
+}
+
+.jvs-inner-page .jvs-sol-consult-form-title {
+	font-family: var(--jvs-ip-font-display);
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--jvs-ip-ink);
+	margin-bottom: 18px;
+}
+
+.jvs-inner-page .jvs-sol-consult-alert {
+	padding: 10px 14px;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 500;
+	margin-bottom: 16px;
+}
+
+.jvs-inner-page .jvs-sol-consult-alert.is-success {
+	background-color: var(--jvs-ip-success-tint);
+	color: var(--jvs-ip-success);
+}
+
+.jvs-inner-page .jvs-sol-consult-alert.is-error {
+	background-color: var(--jvs-ip-red-tint);
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-consult-form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+.jvs-inner-page .jvs-sol-consult-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.jvs-inner-page .jvs-sol-consult-field label {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--jvs-ip-ink);
+}
+
+.jvs-inner-page .jvs-sol-consult-field .jvs-req {
+	color: var(--jvs-ip-red);
+}
+
+.jvs-inner-page .jvs-sol-consult-field input,
+.jvs-inner-page .jvs-sol-consult-field select {
+	width: 100%;
+	min-height: 42px;
+	padding: 9px 12px;
+	border-radius: 8px;
+	border: 1px solid var(--jvs-ip-border-strong);
+	background-color: var(--jvs-ip-white);
+	color: var(--jvs-ip-ink);
+	font-family: inherit;
+	font-size: 14px;
+	outline: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jvs-inner-page .jvs-sol-consult-field input:focus,
+.jvs-inner-page .jvs-sol-consult-field select:focus {
+	border-color: var(--jvs-ip-red);
+	box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.12);
+}
+
+.jvs-inner-page .jvs-sol-consult-submit {
+	width: 100%;
+	margin-top: 4px;
+	min-height: 46px;
+}
+
+.jvs-inner-page .jvs-sol-consult-note {
+	font-size: 12px;
+	line-height: 1.5;
+	color: var(--jvs-ip-muted);
+	text-align: center;
+}
+
+/* Red CTA Band (Projects bottom) */
+.jvs-inner-page .jvs-cta-band {
+	background-color: var(--jvs-ip-red);
+	color: var(--jvs-ip-white);
+	padding: 36px 0;
+}
+
+.jvs-inner-page .jvs-cta-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.jvs-inner-page .jvs-cta-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-shrink: 0;
+}
+
+/* Tablet Responsive (<= 1024px) */
+@media (max-width: 1024px) {
+	.jvs-inner-page .jvs-bento-2-2 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.jvs-inner-page .jvs-bento-stack {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.jvs-inner-page .jvs-grid-3 {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.jvs-inner-page .jvs-process-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Mobile Responsive (<= 768px / 390px) */
+@media (max-width: 768px) {
+	.jvs-inner-page .jvs-container {
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+
+	.jvs-inner-page .jvs-section {
+		padding-top: 28px;
+		padding-bottom: 28px;
+	}
+
+	.jvs-inner-page .jvs-h1 {
+		font-size: 26px;
+	}
+
+	.jvs-inner-page .jvs-h2 {
+		font-size: 20px;
+	}
+
+	.jvs-inner-page .jvs-card-pad-lg {
+		padding: 20px;
+	}
+
+	.jvs-inner-page .jvs-bento-2-2,
+	.jvs-inner-page .jvs-bento-stack,
+	.jvs-inner-page .jvs-grid-3,
+	.jvs-inner-page .jvs-process-grid,
+	.jvs-inner-page .jvs-sol-ed-grid,
+	.jvs-inner-page .jvs-card-split,
+	.jvs-inner-page .jvs-card-horiz,
+	.jvs-inner-page .jvs-project-detail-grid,
+	.jvs-inner-page .jvs-sol-consult-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-section {
+		padding: 36px 0;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-title {
+		font-size: 22px;
+	}
+
+	.jvs-inner-page .jvs-sol-consult-card {
+		padding: 22px;
+	}
+
+	.jvs-inner-page .jvs-sol-ed-grid {
+		gap: 32px;
+	}
+
+	.jvs-inner-page .jvs-sol-ed-item {
+		gap: 16px;
+	}
+
+	.jvs-inner-page .jvs-project-meta-row {
+		grid-template-columns: 1fr;
+		gap: 4px;
+	}
+
+	.jvs-inner-page .jvs-horiz-media {
+		aspect-ratio: 16 / 9;
+		min-height: 0;
+	}
+
+	.jvs-inner-page .jvs-cta-inline {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.jvs-inner-page .jvs-cta-inline .jvs-btn {
+		width: 100%;
+	}
+
+	.jvs-inner-page .jvs-cta-inner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.jvs-inner-page .jvs-cta-actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.jvs-inner-page .jvs-btn-filter {
+		min-height: 40px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.jvs-inner-page .jvs-card,
+	.jvs-inner-page .jvs-img-cover,
+	.jvs-inner-page .jvs-btn {
+		transition: none;
+	}
+
+	.jvs-inner-page a.jvs-card:hover,
+	.jvs-inner-page .jvs-card--interactive:hover {
+		transform: none;
+	}
+
+	.jvs-inner-page a.jvs-card:hover .jvs-img-cover,
+	.jvs-inner-page .jvs-card--interactive:hover .jvs-img-cover {
+		transform: none;
+	}
+}
+
+/* Gutenberg editor preview sync for JVS Page Dynamic Blocks */
+.editor-styles-wrapper .is-root-container:has(.jvs-page-block-editor) {
+	max-width: 1280px !important;
+	margin-inline: auto !important;
+}
+
+.editor-styles-wrapper .jvs-page-block-editor {
+	max-width: 100% !important;
+	width: 100%;
+}
+
+.editor-styles-wrapper .jvs-page-block-editor a,
+.editor-styles-wrapper .jvs-page-block-editor button,
+.editor-styles-wrapper .jvs-page-block-editor input,
+.editor-styles-wrapper .jvs-page-block-editor select {
+	pointer-events: none;
+}

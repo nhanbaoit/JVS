@@ -1,0 +1,407 @@
+.jvs-contact {
+	color: #172337;
+}
+
+.jvs-contact__intro {
+	background-color: #F8F9FB;
+	border-bottom: 1px solid #E5E7EB;
+	padding: 24px 0;
+}
+
+.jvs-contact .jvs-contact__breadcrumb {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #4B5563;
+}
+
+.jvs-contact .jvs-contact__breadcrumb a {
+	color: #4B5563;
+	text-decoration: none;
+	transition: color 0.15s ease;
+}
+
+.jvs-contact .jvs-contact__breadcrumb a:hover {
+	color: var(--jvs-red, #D71920);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+.jvs-contact .jvs-contact__breadcrumb [aria-current="page"] {
+	color: #111827;
+	font-weight: 600;
+}
+
+.jvs-contact__intro h1 {
+	margin: 0;
+	font-family: var(--jvs-font, 'Be Vietnam Pro', system-ui, -apple-system, sans-serif);
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.02em;
+	color: #111827;
+}
+
+@media (max-width: 768px) {
+	.jvs-contact__intro {
+		padding: 18px 0;
+	}
+
+	.jvs-contact__intro h1 {
+		font-size: 26px;
+	}
+}
+
+.jvs-contact :is(p, dt) {
+	color: #334155;
+}
+
+.jvs-contact p:last-child {
+	margin-bottom: 0;
+}
+
+.jvs-contact a {
+	color: #90121a;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* 60% Form (Left) + 40% Map (Right) Layout */
+.jvs-contact__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+	gap: clamp(20px, 3vw, 36px);
+	align-items: stretch;
+	padding-block: clamp(28px, 5vw, 64px);
+}
+
+.jvs-contact__editor {
+	padding-block: clamp(28px, 5vw, 64px);
+}
+
+.jvs-contact__columns {
+	gap: clamp(20px, 3vw, 36px);
+	align-items: stretch;
+}
+
+.jvs-contact__columns .jvs-contact__map-box {
+	height: 100%;
+}
+
+.jvs-contact__map-box {
+	position: relative;
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-start;
+	min-height: 520px;
+	padding: clamp(14px, 2.5vw, 24px);
+	border-radius: 12px;
+	overflow: hidden;
+	background: #e2e8f0;
+	border: 1px solid #d8dee7;
+}
+
+.jvs-contact__map-frame {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+.jvs-contact__map-card {
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	padding: clamp(14px, 2vw, 20px);
+	border-radius: 10px;
+	background: #ffffff;
+	box-shadow: 0 10px 30px rgb(15 23 42 / 14%);
+}
+
+.jvs-contact__map-col {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px 16px;
+}
+
+.jvs-contact__map-label {
+	margin: 0 0 4px;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	color: #475569;
+	text-transform: uppercase;
+}
+
+.jvs-contact__map-value {
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #172337;
+	overflow-wrap: anywhere;
+}
+
+.jvs-contact__map-hotline a {
+	font-weight: 700;
+	font-size: 16px;
+	color: #b21025;
+	font-variant-numeric: tabular-nums;
+}
+
+.jvs-contact__panel {
+	min-width: 0;
+	border: 1px solid #d8dee7;
+	border-radius: 12px;
+	padding: clamp(20px, 3vw, 30px);
+	background: #ffffff;
+}
+
+.jvs-contact__panel h2 {
+	font-size: clamp(20px, 2.2vw, 24px);
+	line-height: 1.25;
+	margin: 0 0 8px;
+}
+
+.jvs-contact__lead {
+	margin: 0 0 16px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #475569;
+}
+
+.jvs-contact__form-note {
+	margin: 0 0 16px;
+	font-size: 13px;
+}
+
+.jvs-contact__form-note span {
+	color: #90121a;
+}
+
+#jvs-contact-form:has(.jvs-contact__confirmation) .jvs-contact__form-note {
+	display: none;
+}
+
+.jvs-contact .jvs-contact__confirmation {
+	color: #15523a;
+	font-weight: 600;
+}
+
+.jvs-contact__success {
+	box-sizing: border-box;
+	width: min(440px, calc(100% - 32px));
+	margin: auto;
+	padding: clamp(24px, 5vw, 32px);
+	border: 1px solid #d8dee7;
+	border-radius: 16px;
+	background: #fff;
+	color: #172337;
+	box-shadow: 0 20px 60px rgb(23 35 55 / 20%);
+}
+
+.jvs-contact__success::backdrop {
+	background: rgb(23 35 55 / 55%);
+}
+
+.jvs-contact__success-icon {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	margin-bottom: 16px;
+	border-radius: 50%;
+	background: #e8f7ef;
+	color: #15523a;
+	font-size: 23px;
+	font-weight: 700;
+}
+
+.jvs-contact__success h2 {
+	margin: 0 0 8px;
+	font-size: clamp(20px, 5vw, 24px);
+}
+
+.jvs-contact__success p {
+	margin: 0 0 20px;
+}
+
+.jvs-contact__success button {
+	min-height: 44px;
+	padding-inline: 20px;
+	border: 0;
+	border-radius: 6px;
+	background: var(--jvs-red, #c8102e);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.jvs-contact__success button:hover {
+	background: #90121a;
+}
+
+.jvs-contact :is(a, input, select, textarea, button):focus-visible {
+	outline: 2px solid #90121a;
+	outline-offset: 3px;
+}
+
+.jvs-contact .wpforms-container {
+	margin: 0;
+}
+
+.jvs-contact .wpforms-container :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+	max-width: 100%;
+	width: 100%;
+	border-radius: 6px;
+	border: 1px solid #cbd5e1;
+}
+
+.jvs-contact .wpforms-container .wpforms-submit {
+	width: 100%;
+	min-height: 44px;
+	border: 0;
+	border-radius: 8px;
+	background: var(--jvs-red, #c8102e);
+	color: #ffffff;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.jvs-contact .wpforms-container .wpforms-submit:hover {
+	background: #90121a;
+}
+
+.jvs-contact .wpforms-container .wpforms-submit-spinner {
+	display: none !important;
+}
+
+.jvs-contact .wpforms-confirmation-container-full,
+.jvs-contact div[class*="wpforms-confirmation-container"] {
+	background: transparent;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.jvs-contact .jvs-contact__confirmation {
+	margin: 8px 0 0;
+	padding: 28px 16px 20px;
+	border-top: 1px solid #e2e8f0;
+	text-align: center;
+}
+
+.jvs-contact .jvs-contact__confirmation-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 14px;
+	border-radius: 50%;
+	background: #ecfdf5;
+	border: 1px solid #a7f3d0;
+	color: #16a34a;
+}
+
+.jvs-contact .jvs-contact__confirmation-title {
+	margin: 0 0 8px;
+	font-size: 19px;
+	font-weight: 700;
+	color: #0f172a;
+}
+
+.jvs-contact .jvs-contact__confirmation-desc {
+	margin: 0 auto 22px;
+	max-width: 430px;
+	font-size: 14px;
+	line-height: 1.65;
+	color: #475569;
+}
+
+.jvs-contact .jvs-contact__confirmation-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px 18px;
+	border-radius: 8px;
+	font-size: 13.5px;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary,
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary:visited {
+	background: var(--jvs-red, #c8102e);
+	color: #ffffff;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--primary:hover {
+	background: #90121a;
+	color: #ffffff;
+	text-decoration: none;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost,
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost:visited {
+	background: #ffffff;
+	color: #0f172a;
+	border: 1px solid #cbd5e1;
+}
+
+.jvs-contact .jvs-contact__confirmation a.jvs-contact__confirmation-btn--ghost:hover {
+	border-color: #94a3b8;
+	background: #f8fafc;
+	color: #0f172a;
+	text-decoration: none;
+}
+
+@media (max-width: 960px) {
+	.jvs-contact__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.jvs-contact__map-box {
+		min-height: 440px;
+	}
+}
+
+@media (max-width: 600px) {
+	.jvs-contact__map-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Gutenberg editor preview sync for JVS Contact Dynamic Blocks */
+.editor-styles-wrapper .is-root-container:has(.jvs-about-contact-block-editor) {
+	max-width: 1280px !important;
+	margin-inline: auto !important;
+}
+
+.editor-styles-wrapper .jvs-about-contact-block-editor {
+	max-width: 100% !important;
+	width: 100%;
+}
+
+.editor-styles-wrapper .jvs-about-contact-block-editor a,
+.editor-styles-wrapper .jvs-about-contact-block-editor button,
+.editor-styles-wrapper .jvs-about-contact-block-editor input,
+.editor-styles-wrapper .jvs-about-contact-block-editor textarea {
+	pointer-events: none;
+}
